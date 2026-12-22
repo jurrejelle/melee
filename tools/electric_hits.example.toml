@@ -1,0 +1,26 @@
+# Copy to tools/electric_hits.toml (gitignored, it holds your credentials).
+
+provider = "pishock"  # "pishock" or "openshock"
+target_player = 1     # only hits on this player (1-based) trigger a shock
+
+# Shock intensity, 1-100. Scales linearly with knockback: min_strength at 0,
+# max_strength at max_knockback and above. Set both equal for a fixed strength.
+min_strength = 5
+max_strength = 25
+max_knockback = 150.0
+
+# Seconds. PiShock: 0.1-1.5, or a whole number up to 15. OpenShock: 0.3-15.
+duration = 0.5
+
+# Optional, defaults to Dolphin's standard Linux location.
+# log = "/path/to/dolphin.log"
+
+[pishock]
+username = ""
+api_key = ""
+share_code = ""
+
+[openshock]
+api_token = ""   # needs the "use shockers" permission
+shocker_id = ""
+# api_url = "https://api.openshock.app"  # change if self-hosting

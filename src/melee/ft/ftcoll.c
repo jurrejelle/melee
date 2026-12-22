@@ -26,6 +26,7 @@
 #include "kinds/ftCommon/types.h"
 #include "types.h"
 #include <dolphin/mtx.h>
+#include <dolphin/os.h>
 #include <melee/ef/efsync.h>
 #include <melee/gm/gm_unsplit.h>
 #include <melee/it/it_26B1.h>
@@ -2443,6 +2444,12 @@ void ftColl_8007A06C(Fighter_GObj* gobj, void* dmg_ptr, void* log, size_t idx,
 
     if (out->element == HitElement_Electric) {
         fp->x1960_vibrateMult = p_ftCommonData->x1A4;
+        // Only dmg_log0 (arg4 != 0) deals knockback; dmg_log1 is phantom hits
+        if (arg4 != 0) {
+            // Parsed by tools/electric_hits.py
+            OSReport("[ELECTRIC_HIT] player=%d knockback=%.2f\n",
+                     fp->player_idx + 1, out->kb);
+        }
     }
 }
 
